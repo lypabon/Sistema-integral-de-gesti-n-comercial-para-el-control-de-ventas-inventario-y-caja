@@ -4,7 +4,7 @@ Fórmula de cuadre (CJ-02):
     efectivo esperado = fondo inicial + ventas en efectivo + ingresos − egresos
     diferencia        = efectivo contado − efectivo esperado
 """
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -67,7 +67,9 @@ def registrar_cobro_de_venta(caja, monto, medio_pago, *, referencia, usuario=Non
 
 
 def _suma(qs):
-    return qs.aggregate(t=Sum("monto"))["t"] or CERO
+    """Suma de montos redondeada a centavos (SQLite devuelve sumas con decimales de más)."""
+    total = qs.aggregate(t=Sum("monto"))["t"] or CERO
+    return Decimal(total).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
 def resumen(caja):

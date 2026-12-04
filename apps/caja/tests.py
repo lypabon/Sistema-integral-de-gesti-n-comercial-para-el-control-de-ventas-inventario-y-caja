@@ -51,3 +51,11 @@ class CajaTest(TestCase):
         servicios.cerrar_caja(self.caja, D("100000"))
         with self.assertRaises(ValidationError):
             servicios.registrar_movimiento(self.caja, MovimientoCaja.Tipo.INGRESO, D("1000"), motivo="X")
+
+    def test_cj02_resumen_redondeado_a_centavos(self):
+        # Defecto encontrado el 23/11/2026: la suma de ventas por transferencia se mostraba como 14018,2000000000
+        servicios.registrar_cobro_de_venta(self.caja, D("14018.20"), MedioPago.TRANSFERENCIA, referencia="V-1")
+        servicios.registrar_cobro_de_venta(self.caja, D("0.10"), MedioPago.TRANSFERENCIA, referencia="V-2")
+        valor = servicios.resumen(self.caja)["ventas_transferencia"]
+        self.assertEqual(valor, D("14018.30"))
+        self.assertEqual(str(valor), "14018.30")

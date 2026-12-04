@@ -83,6 +83,9 @@ python manage.py runserver
 └── docs/
     ├── PLAN_DE_TRABAJO.md   # Quién hace qué
     ├── ROADMAP.md           # Actividades por semana
+    ├── indicadores.md       # Los 10 indicadores medidos cada semana
+    ├── decisiones/          # Decisiones de arquitectura (ADR) con sus trade-offs
+    ├── actas/               # Actas de las reuniones de revisión
     ├── avances/             # Registro de cada avance
     └── img/                 # Imágenes y diagramas
 ```

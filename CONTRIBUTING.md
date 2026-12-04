@@ -35,10 +35,30 @@ Usar el código de la funcionalidad (PR-01, VE-03, …) cuando aplique. Así cad
 
 ## Pull requests
 
-1. Subir la rama y abrir el pull request hacia `main`.
-2. Asignar como revisora a otra integrante (Leidy → Liseth → Jannin → Leidy).
-3. Fusionar solo después de la revisión.
+1. Crear una rama, hacer el cambio y abrir el pull request hacia `main`.
+2. Llenar la plantilla: qué cambia, requisito o issue (`Closes #número`) y cómo se probó.
+3. Asignar como revisora a la siguiente en la rotación:
+
+   | Autora | Revisora |
+   |---|---|
+   | Leidy (`lypabon`) | Liseth (`lisethmrtnz`) |
+   | Liseth (`lisethmrtnz`) | Jannin (`jannin243`) |
+   | Jannin (`jannin243`) | Leidy (`lypabon`) |
+
+4. Esperar que la ejecución **Pruebas** de GitHub Actions salga en verde.
+5. La revisora aprueba (**Approve**) o pide cambios (**Request changes**).
+6. Fusionar solo con la aprobación y las pruebas en verde. `main` está protegida y no deja hacerlo de otra forma.
+
+## Reglas estandarizadas el 03/12/2026
+
+Salieron de la revisión de indicadores ([acta](docs/actas/ACTA_2026-12-03.md)):
+
+- Nadie sube directo a `main`.
+- Al subir archivos desde la web, cambiar el mensaje "Add files via upload" por uno con la convención antes de confirmar.
+- Cada decisión de arquitectura nueva se registra en [`docs/decisiones/`](docs/decisiones/README.md) con su desventaja.
+- Jannin recalcula los indicadores cada viernes en [`docs/indicadores.md`](docs/indicadores.md) y el equipo los revisa en una reunión de 30 minutos que queda en `docs/actas/`.
 
 ## Registro de avances
 
 Al cerrar cada avance, crear `docs/avances/AVANCE_0X.md` con lo entregado, responsables, problemas encontrados y fecha.
+Revisado por Jannin

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Compras</h1>
+<p class="no-print"><a class="btn" href="{% url 'compras:nueva' %}">Registrar compra</a> <a class="btn sec" href="{% url 'compras:proveedores' %}">Proveedores</a></p>
+<table>
+<tr><th>Número</th><th>Fecha</th><th>Proveedor</th><th>Factura</th><th>Registró</th><th class="num">Total</th></tr>
+{% for c in compras %}<tr><td><a href="{% url 'compras:detalle' c.pk %}">{{ c.numero }}</a></td><td>{{ c.fecha|date:"d/m/Y H:i" }}</td><td>{{ c.proveedor.nombre }}</td><td>{{ c.factura_proveedor|default:"—" }}</td><td>{{ c.usuario.username }}</td><td class="num">{{ c.total }}</td></tr>
+{% empty %}<tr><td colspan="6">No hay compras registradas.</td></tr>{% endfor %}
+</table>
+{% endblock %}

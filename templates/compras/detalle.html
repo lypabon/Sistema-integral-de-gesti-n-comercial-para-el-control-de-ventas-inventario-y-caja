@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Compra {{ compra.numero }}</h1>
+<p>{{ compra.fecha|date:"d/m/Y H:i" }} · Proveedor: {{ compra.proveedor.nombre }} ({{ compra.proveedor.nit }}) · Factura: {{ compra.factura_proveedor|default:"—" }} · Registró: {{ compra.usuario.username }}</p>
+<table>
+<tr><th>Producto</th><th class="num">Cantidad</th><th class="num">Costo unitario</th><th class="num">Subtotal</th></tr>
+{% for d in detalles %}<tr><td>{{ d.producto.nombre }}</td><td class="num">{{ d.cantidad }}</td><td class="num">{{ d.costo_unitario }}</td><td class="num">{{ d.subtotal }}</td></tr>{% endfor %}
+<tr><th colspan="3">Total</th><th class="num">$ {{ compra.total }}</th></tr>
+</table>
+<p class="no-print"><a class="btn sec" href="{% url 'compras:lista' %}">Volver</a></p>
+{% endblock %}

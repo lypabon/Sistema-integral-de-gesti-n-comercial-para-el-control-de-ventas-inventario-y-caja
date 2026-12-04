@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Registrar compra</h1>
+<form method="post">{% csrf_token %}
+{{ form.as_p }}
+{{ lineas.management_form }}
+<table>
+<tr><th>Producto</th><th>Cantidad</th><th>Costo unitario</th></tr>
+{% for f in lineas %}<tr><td>{{ f.producto }}{{ f.producto.errors }}</td><td>{{ f.cantidad }}{{ f.cantidad.errors }}</td><td>{{ f.costo_unitario }}{{ f.costo_unitario.errors }}</td></tr>{% endfor %}
+</table>
+<p><button class="btn">Guardar compra</button> <a class="btn sec" href="{% url 'compras:lista' %}">Cancelar</a></p>
+</form>
+{% endblock %}

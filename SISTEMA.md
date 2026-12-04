@@ -16,10 +16,10 @@ Cada módulo del diseño es una aplicación dentro de `apps/`:
 | `apps/productos` | Gestión de Productos (PR-01 a PR-04) | ✅ Funcionando | Jannin |
 | `apps/inventario` | Gestión de Inventario (IN-01 a IN-04) | ✅ Funcionando | Jannin |
 | `apps/ventas` | Gestión de Ventas (VE-01 a VE-04) | ✅ Funcionando | Liseth |
-| `apps/clientes` | Gestión de Clientes (CL-01, CL-02) | Pendiente | Liseth |
-| `apps/compras` | Compras y Proveedores (CP-01, CP-02) | Pendiente | Liseth |
+| `apps/clientes` | Gestión de Clientes (CL-01, CL-02) | ✅ Funcionando | Liseth |
+| `apps/compras` | Compras y Proveedores (CP-01, CP-02) | ✅ Funcionando | Liseth |
 | `apps/caja` | Caja (CJ-01 a CJ-03) | ✅ Funcionando | Leidy |
-| `apps/reportes` | Reportes (RE-01 a RE-03) | Pendiente | Leidy |
+| `apps/reportes` | Reportes (RE-01 a RE-03) | ✅ Funcionando | Leidy |
 
 ## Instalación
 
@@ -46,7 +46,7 @@ Luego abrir http://127.0.0.1:8000 e ingresar con el usuario creado.
 python manage.py test
 ```
 
-Hay 44 pruebas automáticas y cubren el 85,0 % del código de `apps/` (sin contar migraciones):
+Hay 68 pruebas automáticas y cubren el 86,3 % del código de `apps/` (sin contar migraciones):
 
 | Módulo | Pruebas |
 |---|---|
@@ -55,6 +55,9 @@ Hay 44 pruebas automáticas y cubren el 85,0 % del código de `apps/` (sin conta
 | Inventario | 9 |
 | Caja | 8 |
 | Ventas | 13 |
+| Clientes | 8 |
+| Compras y Proveedores | 8 |
+| Reportes | 8 |
 
 Para medir la cobertura:
 
@@ -64,12 +67,18 @@ coverage run --source=apps manage.py test
 coverage report --omit="*/migrations/*"
 ```
 
+Estas mismas pruebas corren solas en GitHub Actions con cada push o pull request a `main` (`.github/workflows/pruebas.yml`); el flujo falla si la cobertura baja de 85 %.
+
 ## Flujo de uso
 
 1. El encargado de bodega registra productos y sus entradas de inventario.
 2. El vendedor abre su caja con el fondo inicial.
 3. El vendedor registra ventas; cada venta descuenta el inventario y suma el cobro a su caja.
 4. Al final del turno, el vendedor cuenta el efectivo y cierra la caja; el sistema calcula el descuadre.
+5. Cuando llega mercancía, bodega registra la compra al proveedor y el stock sube solo.
+6. El administrador consulta los reportes de ventas, inventario y cierres de caja.
+
+La venta puede asociarse a un cliente registrado para consultar después su historial de compras.
 
 ## Reglas de negocio configurables
 

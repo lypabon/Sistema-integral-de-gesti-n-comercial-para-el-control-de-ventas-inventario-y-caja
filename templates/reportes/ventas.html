@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Reporte de ventas</h1>
+{% include "reportes/_periodo.html" %}
+<p>Período: {{ desde|date:"d/m/Y" }} a {{ hasta|date:"d/m/Y" }}</p>
+<table>
+<tr><th>Ventas</th><th class="num">Total vendido</th><th class="num">Descuentos</th><th class="num">IVA</th></tr>
+<tr><td>{{ r.cantidad }}</td><td class="num">$ {{ r.total }}</td><td class="num">{{ r.descuentos }}</td><td class="num">{{ r.iva }}</td></tr>
+</table>
+<h2>Por medio de pago</h2>
+<table>{% for medio, total in r.por_medio.items %}<tr><td>{{ medio }}</td><td class="num">{{ total }}</td></tr>{% endfor %}</table>
+<h2>Por día</h2>
+<table><tr><th>Día</th><th class="num">Ventas</th><th class="num">Total</th></tr>
+{% for f in r.por_dia %}<tr><td>{{ f.dia|date:"d/m/Y" }}</td><td class="num">{{ f.cantidad }}</td><td class="num">{{ f.total }}</td></tr>{% empty %}<tr><td colspan="3">Sin ventas en el período.</td></tr>{% endfor %}</table>
+<h2>Por vendedor</h2>
+<table><tr><th>Vendedor</th><th class="num">Ventas</th><th class="num">Total</th></tr>
+{% for f in r.por_vendedor %}<tr><td>{{ f.vendedor }}</td><td class="num">{{ f.cantidad }}</td><td class="num">{{ f.total }}</td></tr>{% empty %}<tr><td colspan="3">Sin ventas en el período.</td></tr>{% endfor %}</table>
+<h2>Productos más vendidos</h2>
+<table><tr><th>Código</th><th>Producto</th><th class="num">Unidades</th><th class="num">Total</th></tr>
+{% for f in r.mas_vendidos %}<tr><td>{{ f.producto__codigo }}</td><td>{{ f.producto__nombre }}</td><td class="num">{{ f.unidades }}</td><td class="num">{{ f.total }}</td></tr>{% empty %}<tr><td colspan="4">Sin ventas en el período.</td></tr>{% endfor %}</table>
+{% endblock %}

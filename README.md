@@ -45,7 +45,7 @@ Este sistema centraliza toda la operación del comercio en un solo lugar: recibi
 | [Avance 1](docs/avances/AVANCE_01.md) | Organización del repositorio, división de actividades y roadmap | ✅ Entregado |
 | [Semana 1](docs/avances/AVANCE_SEMANA_1.md) | Puntos 1 y 2, inicio del Punto 3, decisión de tecnología y módulos de Usuarios y Productos | ✅ Entregado |
 | [Semana 2](docs/avances/AVANCE_SEMANA_2.md) | Cierre del Punto 3, Puntos 4, 5 y 7, módulos de Inventario, Ventas y Caja | ✅ Entregado |
-| Semana 3 | Puntos 6 y 8, módulos de Clientes, Compras y Reportes, revisión y entrega del PDF final | ⏳ Pendiente |
+| [Semana 3](docs/avances/AVANCE_SEMANA_3.md) | Puntos 6 y 8, módulos de Clientes, Compras y Reportes, pruebas automáticas en GitHub Actions | ✅ Entregado |
 
 Ver el plan completo en [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
@@ -63,6 +63,7 @@ python manage.py runserver
 ## Estructura del repositorio
 
 ```
+├── .github/               # Pruebas automáticas y plantilla de pull request
 ├── README.md
 ├── SISTEMA.md               # Cómo instalar, ejecutar y probar el sistema
 ├── CONTRIBUTING.md          # Convenciones de ramas, commits e issues
@@ -75,7 +76,9 @@ python manage.py runserver
 │   ├── inventario/          # Gestión de Inventario (IN-01 a IN-04)
 │   ├── ventas/              # Gestión de Ventas (VE-01 a VE-04)
 │   ├── caja/                # Caja (CJ-01 a CJ-03)
-│   ├── clientes/  compras/  reportes/   # Pendientes (Semana 3)
+│   ├── clientes/            # Gestión de Clientes (CL-01, CL-02)
+│   ├── compras/             # Compras y Proveedores (CP-01, CP-02)
+│   └── reportes/            # Reportes (RE-01 a RE-03)
 ├── templates/               # Capa de presentación (pantallas HTML)
 └── docs/
     ├── PLAN_DE_TRABAJO.md   # Quién hace qué

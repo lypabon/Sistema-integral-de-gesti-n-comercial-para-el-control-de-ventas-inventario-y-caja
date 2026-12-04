@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Reporte de inventario</h1>
+<p class="no-print"><button class="btn sec" onclick="window.print()">Imprimir</button></p>
+<p>{{ r.unidades }} unidades en bodega · Valor a precio de venta: $ {{ r.valor_total }} · {{ r.bajo_stock|length }} producto{{ r.bajo_stock|length|pluralize }} en bajo stock</p>
+<table>
+<tr><th>Categoría</th><th>Código</th><th>Producto</th><th class="num">Stock</th><th class="num">Mínimo</th><th class="num">Precio</th><th class="num">Valor</th></tr>
+{% for f in r.filas %}<tr{% if f.bajo %} style="background:#fff4e5"{% endif %}><td>{{ f.producto.categoria }}</td><td>{{ f.producto.codigo }}</td><td>{{ f.producto.nombre }}</td><td class="num">{{ f.stock }}</td><td class="num">{{ f.producto.stock_minimo }}</td><td class="num">{{ f.producto.precio_venta }}</td><td class="num">{{ f.valor }}</td></tr>
+{% empty %}<tr><td colspan="7">No hay productos activos.</td></tr>{% endfor %}
+</table>
+{% endblock %}

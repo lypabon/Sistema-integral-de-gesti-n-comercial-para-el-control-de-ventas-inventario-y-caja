@@ -1,1 +1,1 @@
-# Registro en el panel de administración (pendiente).
+# El módulo Reportes no tiene modelos propios.

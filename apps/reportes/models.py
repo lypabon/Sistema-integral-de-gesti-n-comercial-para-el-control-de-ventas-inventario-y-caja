@@ -1,4 +1,4 @@
-"""Capa de persistencia del módulo Reportes (RE-01 a RE-03).
+"""Módulo Reportes (RE-01 a RE-03).
 
-Módulo pendiente de desarrollo. Responsable: Leidy.
+No guarda datos propios: consulta la información de Ventas, Inventario y Caja.
 """

@@ -30,9 +30,9 @@
   <span class="marca">Gestión comercial</span>
   {% if user.is_authenticated %}
     <a href="{% url 'productos:lista' %}">Productos</a>
-    {% if user.rol == 'ADMIN' or user.rol == 'BODEGA' or user.is_superuser %}<a href="{% url 'inventario:existencias' %}">Inventario</a>{% endif %}
-    {% if user.rol == 'ADMIN' or user.rol == 'VENDEDOR' or user.is_superuser %}<a href="{% url 'ventas:nueva' %}">Vender</a><a href="{% url 'caja:mi_caja' %}">Caja</a>{% endif %}
-    {% if user.rol == 'ADMIN' or user.is_superuser %}<a href="{% url 'usuarios:lista' %}">Usuarios</a>{% endif %}
+    {% if user.rol == 'ADMIN' or user.rol == 'BODEGA' or user.is_superuser %}<a href="{% url 'inventario:existencias' %}">Inventario</a><a href="{% url 'compras:lista' %}">Compras</a>{% endif %}
+    {% if user.rol == 'ADMIN' or user.rol == 'VENDEDOR' or user.is_superuser %}<a href="{% url 'ventas:nueva' %}">Vender</a><a href="{% url 'caja:mi_caja' %}">Caja</a><a href="{% url 'clientes:lista' %}">Clientes</a>{% endif %}
+    {% if user.rol == 'ADMIN' or user.is_superuser %}<a href="{% url 'reportes:indice' %}">Reportes</a><a href="{% url 'usuarios:lista' %}">Usuarios</a>{% endif %}
     <span>{{ user.username }} · {{ user.get_rol_display }}</span>
     <form method="post" action="{% url 'logout' %}" style="margin:0">{% csrf_token %}<button class="btn sec">Salir</button></form>
   {% endif %}

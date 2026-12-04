@@ -46,14 +46,14 @@ Luego abrir http://127.0.0.1:8000 e ingresar con el usuario creado.
 python manage.py test
 ```
 
-Hay 43 pruebas automáticas y cubren el 84,9 % del código de `apps/` (sin contar migraciones):
+Hay 44 pruebas automáticas y cubren el 85,0 % del código de `apps/` (sin contar migraciones):
 
 | Módulo | Pruebas |
 |---|---|
 | Productos | 11 |
 | Usuarios y Roles | 3 |
 | Inventario | 9 |
-| Caja | 7 |
+| Caja | 8 |
 | Ventas | 13 |
 
 Para medir la cobertura:

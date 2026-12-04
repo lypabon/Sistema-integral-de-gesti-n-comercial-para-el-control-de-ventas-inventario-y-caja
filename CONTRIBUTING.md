@@ -61,3 +61,4 @@ Salieron de la revisión de indicadores ([acta](docs/actas/ACTA_2026-12-03.md)):
 ## Registro de avances
 
 Al cerrar cada avance, crear `docs/avances/AVANCE_0X.md` con lo entregado, responsables, problemas encontrados y fecha.
+Revisado por Jannin

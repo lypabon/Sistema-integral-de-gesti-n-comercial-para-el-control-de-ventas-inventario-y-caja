@@ -2,7 +2,7 @@
 {% block contenido %}
 <div style="max-width:480px;background:#fff;padding:16px;border:1px solid #dde3ea">
 <h1 style="margin-top:0">Comprobante {{ venta.numero }}</h1>
-<p>{{ venta.fecha|date:"d/m/Y H:i" }} · Vendedor: {{ venta.vendedor.username }}</p>
+<p>{{ venta.fecha|date:"d/m/Y H:i" }} · Vendedor: {{ venta.vendedor.username }}{% if venta.cliente %}<br>Cliente: {{ venta.cliente.nombre }} ({{ venta.cliente.documento }}){% endif %}</p>
 <table>
 <tr><th>Producto</th><th class="num">Cant.</th><th class="num">Precio</th><th class="num">Subtotal</th></tr>
 {% for d in detalles %}<tr><td>{{ d.producto.nombre }}</td><td class="num">{{ d.cantidad }}</td><td class="num">{{ d.precio_unitario }}</td><td class="num">{{ d.subtotal }}</td></tr>{% endfor %}

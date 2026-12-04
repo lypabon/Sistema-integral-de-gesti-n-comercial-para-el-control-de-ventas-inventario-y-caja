@@ -74,12 +74,14 @@ def _siguiente_numero():
 
 # VE-01 Crear venta · VE-03 Comprobante · VE-04 Medio de pago
 @transaction.atomic
-def registrar_venta(vendedor, lineas, *, medio_pago, monto_recibido=None, descuento_pct=0):
+def registrar_venta(vendedor, lineas, *, medio_pago, monto_recibido=None, descuento_pct=0, cliente=None):
     caja = caja_srv.caja_abierta_de(vendedor)
     if caja is None:
         raise ValidationError("Debe abrir la caja antes de vender.")
     if medio_pago not in MedioPago.values:
         raise ValidationError("Medio de pago no válido.")
+    if cliente is not None and not cliente.activo:
+        raise ValidationError("El cliente está inactivo.")
 
     lineas = _agrupar(lineas)
     totales = calcular_totales(lineas, descuento_pct)
@@ -93,7 +95,7 @@ def registrar_venta(vendedor, lineas, *, medio_pago, monto_recibido=None, descue
 
     numero = _siguiente_numero()
     venta = Venta.objects.create(
-        numero=numero, caja=caja, vendedor=vendedor, medio_pago=medio_pago,
+        numero=numero, caja=caja, vendedor=vendedor, cliente=cliente, medio_pago=medio_pago,
         monto_recibido=monto_recibido, cambio=monto_recibido - totales["total"], **totales,
     )
     for producto, cantidad in lineas:

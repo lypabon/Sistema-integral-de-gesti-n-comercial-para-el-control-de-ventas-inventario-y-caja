@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Reportes</h1>
+<ul>
+  <li><a href="{% url 'reportes:ventas' %}">RE-01 Ventas por período</a></li>
+  <li><a href="{% url 'reportes:inventario' %}">RE-02 Inventario actual</a></li>
+  <li><a href="{% url 'reportes:caja' %}">RE-03 Cierres de caja</a></li>
+</ul>
+{% endblock %}
